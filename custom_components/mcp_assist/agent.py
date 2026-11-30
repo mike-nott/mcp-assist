@@ -1951,9 +1951,10 @@ class MCPAssistConversationEntity(ConversationEntity):
         """Providers whose current models reject sampling params.
 
         Gemini deprecated temperature/top_p/top_k from gemini-3.6 onward
-        ("will return an error in future model generations").
+        ("will return an error in future model generations"). Current Claude
+        models likewise reject temperature with a 400 invalid_request_error.
         """
-        return self.server_type == SERVER_TYPE_GEMINI
+        return self.server_type in (SERVER_TYPE_GEMINI, SERVER_TYPE_ANTHROPIC)
 
     def _apply_thinking(self, payload: Dict[str, Any]) -> None:
         """Add the provider's thinking/reasoning control to a request payload.
