@@ -16,6 +16,10 @@
           "lmstudio_url": "服务器URL",
           "api_key": "API密钥",
           "mcp_port": "MCP服务器端口",
+          "openclaw_host": "网关主机",
+          "openclaw_port": "网关端口",
+          "openclaw_token": "网关令牌",
+          "openclaw_use_ssl": "使用 SSL/TLS 加密",
           "hermes_url": "Hermes服务器URL"
         },
         "data_description": {
@@ -79,6 +83,10 @@
         "data_description": {
           "searxng_url": "您的 SearXNG 实例地址，例如 http://192.168.1.10:8888。必须在其 settings.yml 中启用 JSON 输出（search: formats: json）。"
         }
+      },
+      "openclaw_pairing": {
+        "title": "OpenClaw 设备配对",
+        "description": "需要先在 OpenClaw 服务器上批准此设备。\n\n运行 `openclaw devices approve` 或在 OpenClaw 管理界面批准设备，然后点击“提交”。\n\n设备 ID：{device_id}"
       }
     },
     "error": {
@@ -91,7 +99,9 @@
       "invalid_json": "JSON格式无效。请检查您的MCP服务器配置。",
       "invalid_api_key": "API密钥无效。请检查后重试。",
       "auth_failed": "身份验证失败。请验证您的API密钥。",
-      "unknown": "发生未知错误。"
+      "unknown": "发生未知错误。",
+      "openclaw_not_paired": "此设备尚未在 OpenClaw 服务器上获准配对。请批准设备后重试。",
+      "openclaw_connection_failed": "无法连接到 OpenClaw 网关。请检查主机、端口和令牌。"
     },
     "abort": {
       "already_configured": "已存在同名配置文件。请选择其他名称。"
@@ -123,6 +133,10 @@
           "ollama_keep_alive": "保持Ollama活跃",
           "ollama_num_ctx": "Ollama上下文窗口",
           "clean_responses": "清理语音输出响应",
+          "openclaw_host": "网关主机",
+          "openclaw_port": "网关端口",
+          "openclaw_token": "网关令牌",
+          "openclaw_use_ssl": "使用 SSL/TLS 加密",
           "openclaw_agent_id": "代理 ID",
           "openclaw_session_mode": "会话模式",
           "openclaw_session_key": "会话密钥 / 会话ID",
