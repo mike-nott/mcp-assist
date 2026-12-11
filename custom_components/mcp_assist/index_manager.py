@@ -900,15 +900,14 @@ Focus on meaningful categories that would help discover relevant entities for us
         # LLM might wrap it in markdown code blocks
         response_text = response_text.strip()
 
-        # Remove markdown code blocks if present
-        if response_text.startswith("```"):
-            lines = response_text.split('\n')
-            # Remove first line (```json or similar) and last line (```)
-            if lines[0].startswith("```"):
-                lines = lines[1:]
-            if lines and lines[-1].strip() == "```":
-                lines = lines[:-1]
-            response_text = '\n'.join(lines)
+        # TTS normalizes backticks to apostrophes before we receive the speech text.
+        opening = response_text.partition("\n")[0].strip()
+        if opening.startswith("```") or opening.lower() in ("'''", "'''json"):
+            fence = opening[:3]
+            lines = response_text.split("\n")[1:]
+            if lines and lines[-1].strip() == fence:
+                lines.pop()
+            response_text = "\n".join(lines)
 
         # Try to parse as JSON
         try:
